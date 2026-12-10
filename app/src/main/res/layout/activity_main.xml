@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/page" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp" android:focusableInTouchMode="true">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/app_name" android:textSize="30sp" android:textStyle="bold"
+            android:textColor="#F2F7F1" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/driver"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAllCaps="false" android:text="@string/open_driver" />
+
+        <TextView style="@style/Section" android:text="@string/shizuku_title" />
+        <TextView android:id="@+id/shizukuState" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="16sp"
+            android:accessibilityLiveRegion="polite" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="14sp" android:text="@string/shizuku_instructions" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="4dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/shizukuGrant" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:layout_marginEnd="6dp"
+                android:textAllCaps="false" android:text="@string/shizuku_grant" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/shizukuOpenApp" style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:layout_marginStart="6dp"
+                android:textAllCaps="false" android:text="@string/shizuku_open" />
+        </LinearLayout>
+
+        <TextView style="@style/Section" android:text="@string/access_title" />
+        <TextView android:id="@+id/accessState" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="17sp"
+            android:accessibilityLiveRegion="polite" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/accessSettings" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textAllCaps="false"
+            android:text="@string/access_settings" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/checkService" style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAllCaps="false" android:text="@string/check_service" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="15sp" android:text="@string/reader_instructions" />
+
+        <TextView style="@style/Section" android:text="@string/permission_header" />
+        <TextView android:id="@+id/overlayState" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="15sp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/overlaySettings" style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAllCaps="false" android:text="@string/open_overlay" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/widget" style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAllCaps="false" android:text="@string/widget_show" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/autoToggle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAllCaps="false" android:text="@string/auto_start" />
+        <TextView android:id="@+id/autoStatus" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
+
+        <TextView style="@style/Section" android:text="@string/filter_type" />
+        <RadioGroup android:id="@+id/types" android:orientation="vertical"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/prior" style="@style/Choice" android:text="@string/type_p" />
+            <RadioButton android:id="@+id/regular" style="@style/Choice" android:text="@string/type_r" />
+            <RadioButton android:id="@+id/pooling" style="@style/Choice" android:text="@string/type_pool" />
+            <RadioButton android:id="@+id/allTypes" style="@style/Choice" android:text="@string/type_a" />
+        </RadioGroup>
+
+        <TextView style="@style/Section" android:text="@string/payment_header" />
+        <RadioGroup android:id="@+id/paymentFilterGroup" android:orientation="vertical"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/payAll" style="@style/Choice" android:text="@string/pay_all" />
+            <RadioButton android:id="@+id/payCash" style="@style/Choice" android:text="@string/pay_cash" />
+            <RadioButton android:id="@+id/payNonCash" style="@style/Choice" android:text="@string/pay_non_cash" />
+        </RadioGroup>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/min_fare">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/minFare"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:singleLine="true" android:maxLength="12" android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/fleet">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/fleet"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:singleLine="true" android:maxLength="60" android:inputType="textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView style="@style/Section" android:text="@string/distance_header" />
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/distanceOn" style="@style/Choice" android:text="@string/distance_switch" />
+        <RadioGroup android:id="@+id/distances" android:orientation="vertical"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/distance1" style="@style/Choice" android:text="@string/km1" />
+            <RadioButton android:id="@+id/distance2" style="@style/Choice" android:text="@string/km2" />
+            <RadioButton android:id="@+id/distance3" style="@style/Choice" android:text="@string/km3" />
+            <RadioButton android:id="@+id/distance4" style="@style/Choice" android:text="@string/km4" />
+            <RadioButton android:id="@+id/distance5" style="@style/Choice" android:text="@string/km5" />
+        </RadioGroup>
+
+        <TextView style="@style/Section" android:text="@string/delivery_header" />
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/deliveryDistanceOn" style="@style/Choice" android:text="@string/delivery_switch" />
+        <TextView android:id="@+id/deliveryValueText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="16sp" android:textStyle="bold"
+            android:textColor="#A8E7BA" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="4dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/deliveryMinus" style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="48dp" android:layout_height="wrap_content" android:text="-" />
+            <SeekBar android:id="@+id/deliverySeekBar" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:max="39" android:progress="14" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/deliveryPlus" style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="48dp" android:layout_height="wrap_content" android:text="+" />
+        </LinearLayout>
+
+        <TextView style="@style/Section" android:text="@string/direction_header" />
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/directional" style="@style/Choice" android:text="@string/direction_switch" />
+        <TextView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="15sp" android:text="@string/direction_help" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/destinationBox" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:hint="@string/dest_hint">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/destinations" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="textCapWords|textMultiLine" android:maxLines="3" android:maxLength="512" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <RadioGroup android:id="@+id/directionLimits" android:orientation="vertical"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/dirThree" style="@style/Choice" android:text="@string/dir3" />
+            <RadioButton android:id="@+id/dirFour" style="@style/Choice" android:text="@string/dir4" />
+        </RadioGroup>
+
+        <TextView style="@style/Section" android:text="@string/order_entry" />
+        <RadioGroup android:id="@+id/time" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <RadioButton android:id="@+id/now" style="@style/Choice" android:layout_width="0dp" android:layout_weight="1" android:text="@string/time_now" />
+            <RadioButton android:id="@+id/later" style="@style/Choice" android:layout_width="0dp" android:layout_weight="1" android:text="@string/time_later" />
+        </RadioGroup>
+        <RadioGroup android:id="@+id/orderType" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <RadioButton android:id="@+id/badgePriority" style="@style/Choice" android:layout_width="0dp" android:layout_weight="1" android:text="@string/badge_priority" />
+            <RadioButton android:id="@+id/badgeRegular" style="@style/Choice" android:layout_width="0dp" android:layout_weight="1" android:text="@string/badge_regular" />
+            <RadioButton android:id="@+id/badgePooling" style="@style/Choice" android:layout_width="0dp" android:layout_weight="1" android:text="@string/badge_pooling" />
+        </RadioGroup>
+        <RadioGroup android:id="@+id/orderPayment" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <RadioButton android:id="@+id/manualCash" style="@style/Choice" android:layout_width="0dp" android:layout_weight="1" android:text="@string/badge_cash" />
+            <RadioButton android:id="@+id/manualNonCash" style="@style/Choice" android:layout_width="0dp" android:layout_weight="1" android:text="@string/badge_non_cash" />
+        </RadioGroup>
+        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/km_hint">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/km"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:maxLines="1" android:maxLength="200" android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/delivery_km_hint">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/deliveryKmInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:maxLines="1" android:maxLength="200" android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/dropoff_hint">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/dropoff"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:maxLines="1" android:maxLength="200" android:inputType="textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/order_fare">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/orderFare"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:singleLine="true" android:maxLength="32" android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/order_fleet">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/orderFleet"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:singleLine="true" android:maxLength="60" android:inputType="textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/status" style="@style/Choice" android:gravity="center_vertical"
+            android:textStyle="bold" android:accessibilityLiveRegion="polite" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/clear"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAllCaps="false" android:text="@string/clear_order" />
+    </LinearLayout>
+</ScrollView>

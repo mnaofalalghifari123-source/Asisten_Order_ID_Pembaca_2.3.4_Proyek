@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Asisten" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">#A8E7BA</item>
+        <item name="colorPrimaryVariant">#1A4E35</item>
+        <item name="colorOnPrimary">#0A2415</item>
+        <item name="colorSecondary">#A8E7BA</item>
+        <item name="colorSurface">#18221D</item>
+        <item name="colorOnSurface">#F2F7F1</item>
+        <item name="android:windowBackground">#101612</item>
+        <item name="android:colorBackground">#101612</item>
+        <item name="android:textColorPrimary">#F2F7F1</item>
+        <item name="android:textColorSecondary">#CCD7CE</item>
+        <item name="android:statusBarColor">#101612</item>
+        <item name="android:navigationBarColor">#101612</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Section">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#F2F7F1</item>
+        <item name="android:layout_marginTop">22dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+    <style name="Choice">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+</resources>
